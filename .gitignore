@@ -1,0 +1,23 @@
+# PlatformIO
+esp32/.pio/
+esp32/.vscode/.browse.c_cpp.db*
+esp32/.vscode/c_cpp_properties.json
+esp32/.vscode/launch.json
+esp32/.vscode/ipch
+
+# Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+*.iml
+
+# Blender / Druck
+*.blend1
+*.gcode
+*.bgcode
+blender_3d.zip
+
+# Prototyp liegt in eigenem Repo, Code ist in android/ integriert
+smai/

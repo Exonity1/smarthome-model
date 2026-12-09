@@ -1,0 +1,4 @@
+llama.cpp b11883 (commit 5c965fd8ca0b8ecd24f4034c29f9c00c1c16aa43) from https://github.com/ggml-org/llama.cpp
+Pruned copy: only the CPU backend and what the library build needs (no tools, tests, examples, GPU backends).
+License: MIT, see LICENSE.
+To update: replace this folder with a newer release, keeping the same subset.

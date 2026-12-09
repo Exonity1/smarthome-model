@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Einfaches Haus-Symbol fuer das App-Icon -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,30 L80,52 L74,52 L74,78 L34,78 L34,52 L28,52 Z" />
+    <path
+        android:fillColor="#1E5A4E"
+        android:pathData="M48,62 L60,62 L60,78 L48,78 Z" />
+    <path
+        android:fillColor="#FFC857"
+        android:pathData="M40,56 L46,56 L46,62 L40,62 Z M62,56 L68,56 L68,62 L62,62 Z" />
+</vector>
