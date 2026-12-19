@@ -1,0 +1,112 @@
+# Baut die Android-App (inkl. llama.cpp und KI-Modell) in der Cloud.
+#
+# Ausloeser:
+#   - Push auf main, wenn sich etwas in android/ aendert
+#   - Pull Requests mit Aenderungen in android/
+#   - von Hand: GitHub -> Actions -> "Android APK" -> "Run workflow"
+#   - Tag v* (z. B. v1.0): APK wird zusaetzlich an ein GitHub-Release gehaengt
+#
+# Ergebnis: Actions -> gewaehlter Lauf -> Artifacts -> "SmartHome-APK"
+
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+    paths:
+      - "android/**"
+      - ".github/workflows/android-apk.yml"
+  pull_request:
+    paths:
+      - "android/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write   # fuer das Release bei Tags
+
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Das Modell ist zu gross fuers Repo (siehe .gitignore) und wird hier geladen
+  MODEL_URL: https://huggingface.co/bartowski/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/Qwen2.5-0.5B-Instruct-Q4_K_M.gguf
+  MODEL_PATH: android/app/src/main/assets/model.gguf
+  NDK_VERSION: "27.0.12077973"   # Standard-NDK von AGP 8.7.3
+  CMAKE_VERSION: "3.22.1"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Code auschecken
+        uses: actions/checkout@v4
+
+      - name: Java 17 einrichten
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Gradle 8.9 einrichten (mit Cache)
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Android SDK, NDK und CMake installieren
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" --install "platforms;android-35" "ndk;${NDK_VERSION}" "cmake;${CMAKE_VERSION}" > /dev/null
+          echo "sdk.dir=$ANDROID_HOME" > android/local.properties
+
+      - name: KI-Modell aus dem Cache holen
+        id: model-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.MODEL_PATH }}
+          key: model-qwen2.5-0.5b-instruct-q4_k_m
+
+      - name: KI-Modell herunterladen
+        if: steps.model-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p "$(dirname "$MODEL_PATH")"
+          curl -L --fail --retry 3 --retry-delay 5 -o "$MODEL_PATH" "$MODEL_URL"
+
+      - name: KI-Modell pruefen
+        run: |
+          SIZE=$(stat -c%s "$MODEL_PATH")
+          echo "model.gguf: $((SIZE / 1024 / 1024)) MB"
+          # GGUF-Dateien beginnen mit den Bytes "GGUF"
+          test "$(head -c 4 "$MODEL_PATH")" = "GGUF" || { echo "::error::model.gguf ist keine GGUF-Datei"; exit 1; }
+          test "$SIZE" -gt 100000000 || { echo "::error::model.gguf ist zu klein"; exit 1; }
+
+      - name: APK bauen
+        working-directory: android
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      - name: APK umbenennen
+        id: apk
+        run: |
+          NAME="SmartHome-${GITHUB_REF_NAME//\//-}-${GITHUB_SHA::7}.apk"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "$NAME"
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          ls -lh "$NAME"
+
+      - name: APK als Artefakt hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: SmartHome-APK
+          path: ${{ steps.apk.outputs.name }}
+          compression-level: 0   # APK ist schon komprimiert
+          retention-days: 30
+
+      - name: Release mit APK anlegen (nur bei Tags v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ steps.apk.outputs.name }}
+          generate_release_notes: true

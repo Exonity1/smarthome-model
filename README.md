@@ -82,3 +82,19 @@ Das Modell ist zu groß für Git und muss einmal heruntergeladen werden:
 Beim ersten Build installiert Android Studio NDK und CMake automatisch; der native
 Teil (llama.cpp) braucht beim ersten Mal einige Minuten. Ohne Modell startet die App
 trotzdem, nur der Assistent zeigt dann „KI-Modell fehlt“.
+
+## APK automatisch bauen (GitHub Actions)
+
+Die Action `.github/workflows/android-apk.yml` baut die App in der Cloud,
+inklusive llama.cpp und KI-Modell (wird beim Bauen von Hugging Face geladen).
+
+- Läuft automatisch bei jedem Push auf `main`, der etwas in `android/` ändert.
+- Von Hand: auf GitHub **Actions → Android APK → Run workflow**.
+- Die fertige APK liegt im jeweiligen Lauf unter **Artifacts → SmartHome-APK**
+  (als ZIP herunterladen, entpacken, APK aufs Handy kopieren und installieren).
+- Für eine feste Version einen Tag pushen, z. B. `git tag v1.0` und
+  `git push origin v1.0`. Dann wird die APK zusätzlich an ein GitHub-Release gehängt.
+
+Hinweis: Die Cloud-APK ist mit einem anderen Debug-Schlüssel signiert als eine
+App aus Android Studio. Ist schon eine selbst gebaute Version installiert,
+diese vorher deinstallieren.

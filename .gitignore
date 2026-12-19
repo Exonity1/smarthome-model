@@ -19,5 +19,19 @@ android/.idea/
 *.bgcode
 blender_3d.zip
 
-# Prototyp liegt in eigenem Repo, Code ist in android/ integriert
-smai/
+# Prototyp liegt in eigenem Repo, Code ist in android/ integriert.
+# Fuehrender Schraegstrich: nur der Ordner im Hauptverzeichnis, NICHT
+# android/app/src/main/java/com/exo/smai (der wird fuer die App gebraucht)
+/smai/
+
+# Dokumentation wird spaeter als PDF hinzugefuegt, LaTeX-Quellen nicht ins Repo
+/Geb*udeautomationDoku/
+
+# LaTeX-Hilfsdateien
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz

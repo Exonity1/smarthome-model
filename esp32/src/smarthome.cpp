@@ -37,16 +37,16 @@
 const int NUM_SERVOS = 3;
 const char *SERVO_NAME[NUM_SERVOS] = {"Haustuer", "Fenster 1", "Fenster 2"};
 const int   SERVO_PIN[NUM_SERVOS]  = {25, 26, 27};
-const int   SERVO_ZU[NUM_SERVOS]   = {180, 0, 0};  // Haustuer ist andersherum eingebaut
+const int   SERVO_ZU[NUM_SERVOS]   = {180, 0, 7};  // Haustuer andersherum, Fenster 2 nicht ganz auf 0 (brummt sonst)
 const int   SERVO_AUF[NUM_SERVOS]  = {85, 90, 90};
 const int   SERVO_MS_PRO_GRAD      = 8;     // groesser = langsamer
 
 // ---- LED-Streifen (zwei Teilstuecke an zwei Pins) ----
 // Anzahl LEDs pro Stueck eintragen. Ein Stueck nicht benutzt? -> 0
 const int LED_PIN_1    = 13;
-const int LED_ANZAHL_1 = 30;
+const int LED_ANZAHL_1 = 24;
 const int LED_PIN_2    = 14;
-const int LED_ANZAHL_2 = 30;
+const int LED_ANZAHL_2 = 34;
 const int NUM_LEDS = LED_ANZAHL_1 + LED_ANZAHL_2;
 const int LED_MAX_MA = 1500;                 // Strombegrenzung
 
