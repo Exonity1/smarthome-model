@@ -83,6 +83,10 @@ Beim ersten Build installiert Android Studio NDK und CMake automatisch; der nati
 Teil (llama.cpp) braucht beim ersten Mal einige Minuten. Ohne Modell startet die App
 trotzdem, nur der Assistent zeigt dann „KI-Modell fehlt“.
 
+## App herunterladen
+
+Fertige APK (inkl. KI-Modell): **https://exonity1.github.io/smarthome-model/**
+
 ## APK automatisch bauen (GitHub Actions)
 
 Die Action `.github/workflows/android-apk.yml` baut die App in der Cloud,
@@ -92,6 +96,8 @@ inklusive llama.cpp und KI-Modell (wird beim Bauen von Hugging Face geladen).
 - Von Hand: auf GitHub **Actions → Android APK → Run workflow**.
 - Die fertige APK liegt im jeweiligen Lauf unter **Artifacts → SmartHome-APK**
   (als ZIP herunterladen, entpacken, APK aufs Handy kopieren und installieren).
+- Bei jedem Build auf `main` wird außerdem das Release `apk-latest` mit der Datei
+  `SmartHome.apk` erneuert. Darauf verlinkt die Download-Seite in `docs/` (GitHub Pages).
 - Für eine feste Version einen Tag pushen, z. B. `git tag v1.0` und
   `git push origin v1.0`. Dann wird die APK zusätzlich an ein GitHub-Release gehängt.
 

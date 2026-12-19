@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartHome-Modellhaus – App herunterladen</title>
+<meta name="description" content="Android-App für das Smart-Home-Modellhaus: Steuerung per Bluetooth und lokaler KI-Assistent.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%232f6f4e' d='M12 3 2 12h3v8h5v-5h4v5h5v-8h3z'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --card: #ffffff;
+    --ink: #1d2320;
+    --muted: #5d665f;
+    --line: #e2ded4;
+    --accent: #2f6f4e;
+    --accent-ink: #ffffff;
+    --accent-soft: #e4efe8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141816;
+      --card: #1c211e;
+      --ink: #e8ece9;
+      --muted: #9aa59d;
+      --line: #2c332f;
+      --accent: #5fb88a;
+      --accent-ink: #0d1a13;
+      --accent-soft: #1f3328;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 20px 40px; }
+  .eyebrow {
+    font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 10px;
+  }
+  h1 { font-size: clamp(30px, 6vw, 44px); line-height: 1.1; margin: 0 0 14px; letter-spacing: -.02em; }
+  .lead { font-size: 18px; color: var(--muted); margin: 0 0 32px; max-width: 600px; }
+
+  .download {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 24px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap;
+  }
+  .house {
+    width: 56px; height: 56px; border-radius: 14px; background: var(--accent-soft);
+    display: grid; place-items: center; flex: none;
+  }
+  .house svg { width: 30px; height: 30px; fill: var(--accent); }
+  .download .info { flex: 1; min-width: 200px; }
+  .download .info strong { display: block; font-size: 18px; }
+  .download .meta { color: var(--muted); font-size: 14px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent); color: var(--accent-ink); text-decoration: none;
+    font-weight: 600; padding: 13px 22px; border-radius: 999px; white-space: nowrap;
+  }
+  .btn:hover { filter: brightness(1.07); }
+  .btn svg { width: 18px; height: 18px; fill: currentColor; }
+  .note { font-size: 14px; color: var(--muted); margin: 12px 4px 0; }
+
+  h2 { font-size: 20px; margin: 44px 0 14px; }
+  ol.steps { padding: 0; margin: 0; list-style: none; counter-reset: s; }
+  ol.steps li {
+    counter-increment: s; position: relative; padding: 0 0 16px 44px;
+  }
+  ol.steps li::before {
+    content: counter(s); position: absolute; left: 0; top: -2px;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent);
+    font-weight: 700; display: grid; place-items: center; font-size: 15px;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  .feature { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .feature strong { display: block; margin-bottom: 4px; }
+  .feature span { color: var(--muted); font-size: 15px; }
+  code { background: var(--accent-soft); padding: 1px 6px; border-radius: 6px; font-size: .92em; }
+  a { color: var(--accent); }
+  footer {
+    max-width: 760px; margin: 0 auto; padding: 24px 20px 48px;
+    border-top: 1px solid var(--line); color: var(--muted); font-size: 14px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Projekt Gebäudeautomation</p>
+  <h1>Smart-Home-Modellhaus</h1>
+  <p class="lead">Android-App zum 3D-gedruckten Modellhaus: Licht, Haustür, Fenster und Klima per Bluetooth steuern – von Hand oder mit einem KI-Assistenten, der komplett offline auf dem Smartphone läuft.</p>
+
+  <section class="download" aria-label="Download">
+    <div class="house" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg>
+    </div>
+    <div class="info">
+      <strong>SmartHome-App für Android</strong>
+      <span class="meta" id="meta">Android 12 oder neuer · ca. 400 MB (inkl. KI-Modell)</span>
+    </div>
+    <a class="btn" id="dl" href="https://github.com/Exonity1/smarthome-model/releases/download/apk-latest/SmartHome.apk">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM4 19h16v2H4z"/></svg>
+      APK herunterladen
+    </a>
+  </section>
+  <p class="note">Die APK wird bei jeder Änderung automatisch mit GitHub Actions gebaut. Ältere Stände und Versionen gibt es unter <a href="https://github.com/Exonity1/smarthome-model/releases">Releases</a>.</p>
+
+  <h2>Installation</h2>
+  <ol class="steps">
+    <li>APK auf dem Smartphone herunterladen (am besten im WLAN, die Datei ist groß).</li>
+    <li>Die Datei öffnen. Android fragt beim ersten Mal, ob der Browser bzw. die Dateien-App <em>unbekannte Apps installieren</em> darf – erlauben.</li>
+    <li>Installieren und die App „SmartHome“ öffnen. Die Berechtigung <em>Geräte in der Nähe</em> erlauben und Bluetooth einschalten.</li>
+    <li>Das Modellhaus einschalten. Die App findet es automatisch und verbindet sich.</li>
+  </ol>
+  <p class="note">Ist bereits eine selbst aus Android Studio gebaute Version installiert, diese vorher deinstallieren – die beiden Versionen sind unterschiedlich signiert.</p>
+
+  <h2>Was die App kann</h2>
+  <div class="grid">
+    <div class="feature"><strong>Licht</strong><span>An/Aus, Farbe, Helligkeit und Regenbogen für 58 LEDs.</span></div>
+    <div class="feature"><strong>Haustür &amp; Fenster</strong><span>Öffnen, schließen oder auf jeden Winkel fahren.</span></div>
+    <div class="feature"><strong>Klima</strong><span>Heizen und Kühlen per Peltier-Element, mit Temperaturverlauf.</span></div>
+    <div class="feature"><strong>NFC-Zutritt</strong><span>Jeder Kartenversuch erscheint in der Ereignisliste.</span></div>
+    <div class="feature"><strong>KI-Assistent</strong><span>„Mach das Licht blau“, „Gute Nacht“ – offline, ohne Cloud.</span></div>
+    <div class="feature"><strong>Bluetooth LE</strong><span>Direkte Verbindung zum Haus, kein WLAN oder Router nötig.</span></div>
+  </div>
+
+  <h2>Quelltext</h2>
+  <p>Firmware für den ESP32, die Android-App und die 3D-Modelle liegen im Repository <a href="https://github.com/Exonity1/smarthome-model">github.com/Exonity1/smarthome-model</a>.</p>
+</main>
+<footer>
+  Björn Bernhardt &amp; Sinja Ulrich · Projekt Gebäudeautomation 2026
+</footer>
+<script>
+  // Datum und Größe der aktuellen APK von der GitHub-API holen (ohne Erfolg bleibt der Standardtext stehen)
+  fetch("https://api.github.com/repos/Exonity1/smarthome-model/releases/tags/apk-latest")
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(rel => {
+      const asset = (rel.assets || []).find(a => a.name === "SmartHome.apk");
+      if (!asset) return;
+      const mb = Math.round(asset.size / 1024 / 1024);
+      const datum = new Date(asset.updated_at || rel.published_at)
+        .toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });
+      document.getElementById("meta").textContent =
+        "Android 12 oder neuer · " + mb + " MB (inkl. KI-Modell) · Stand " + datum;
+      document.getElementById("dl").href = asset.browser_download_url;
+    })
+    .catch(() => {});
+</script>
+</body>
+</html>
